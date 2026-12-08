@@ -83,6 +83,17 @@ Lux does not support loading packages from multiple install trees, a feature Lua
 tracked in [issue #1493](https://github.com/lumen-oss/lux/issues/1493)
 and may be revisited if a clear need emerges.
 
+## Uploads and elevated privileges
+
+Lux does not provide a force-upload. If a rockspec with the same version already exists,
+Lux compares the content. Identical content is rejected. Different content is published
+under the next free specrev, so the original upload is not overwritten. LuaRocks supports
+`luarocks upload --force`, which replaces an existing rockspec revision.
+
+Lux also refuses to run as root or Administrator unless it detects CI or you pass
+`--allow-root`. This keeps package build scripts from writing outside the install tree
+with elevated permissions. LuaRocks runs with the privileges of the user who invokes it.
+
 ## Feature comparison
 
 The table below summarizes the current state of both tools.
@@ -109,7 +120,10 @@ The table below summarizes the current state of both tools.
 | **Version constraints** | <Check /> | <Close /> |
 | **`pkg-config` auto-detection** | <Check /> | <Close /> |
 | **Multi-version runtime** | <Check /> | <Check /> |
-| **Pack & upload binary rocks** | <Check /> | <Check /> |
+| **Pack binary rocks** | <Check /> | <Check /> |
+| **Upload prebuilt binary rocks** | <Close /> | <Close /> |
+| **Force-overwrite a rockspec on upload** | <Close /> | <Check /> |
+| **Run as root** | only in CI or with `--allow-root` | <Check /> |
 | **LuaRocks.org namespaces** | <Check /> | <Check /> |
 | **LuaRocks.org dev packages** | <Check /> | <Check /> |
 | **Versioning** | SemVer[^2] | arbitrary |

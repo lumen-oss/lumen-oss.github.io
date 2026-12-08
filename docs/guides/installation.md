@@ -19,7 +19,8 @@ You may also need to configure [`pkg-config`](https://search.nixos.org/packages?
 so that it can find `lux-lua` and Lua.
 
 If you would like to use the latest release, the [source repository](https://github.com/lumen-oss/lux)
-also provides a Nix flake.
+also provides a Nix flake. See [How to use Lux with Nix](/guides/nix) for flake usage and
+for building Lua projects with the Lux Nix helpers.
 
 ### Arch Linux
 
